@@ -1,0 +1,68 @@
+name: Feature
+description: Proponha uma nova funcionalidade ou melhoria visível para o usuário.
+title: "[Feature] "
+labels: ["feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Descreva **o problema e o valor** da funcionalidade. Detalhes de implementação ficam nas tasks ou na change do OpenSpec.
+
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema / motivação
+      description: Qual dor ou necessidade essa feature resolve? Para quem?
+      placeholder: Como usuário, eu preciso... para...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solucao
+    attributes:
+      label: Solução proposta
+      description: O que deve ser construído, do ponto de vista do usuário.
+    validations:
+      required: true
+
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Critérios de aceite
+      description: Condições verificáveis para considerar a feature pronta.
+      value: |
+        - [ ] 
+        - [ ] 
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      multiple: true
+      options:
+        - Backend
+        - Frontend
+        - Infra
+    validations:
+      required: true
+
+  - type: input
+    id: openspec
+    attributes:
+      label: Change do OpenSpec
+      description: Nome ou caminho da change em `openspec/changes/`, se já existir.
+      placeholder: openspec/changes/minha-change
+
+  - type: textarea
+    id: fora-de-escopo
+    attributes:
+      label: Fora de escopo
+      description: O que explicitamente não faz parte desta feature.
+
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto adicional
+      description: Mockups, links, referências, alternativas consideradas.
