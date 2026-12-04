@@ -1,6 +1,6 @@
--- Tabelas do Spring Session JDBC.
--- Cópia de org/springframework/session/jdbc/schema-postgresql.sql (spring-session-jdbc 4.1.1).
--- O Flyway é o dono do schema: spring.session.jdbc.initialize-schema=never.
+-- Spring Session JDBC tables.
+-- Copy of org/springframework/session/jdbc/schema-postgresql.sql (spring-session-jdbc 4.1.1).
+-- Flyway owns the schema: spring.session.jdbc.initialize-schema=never.
 
 CREATE TABLE SPRING_SESSION (
 	PRIMARY_ID CHAR(36) NOT NULL,

@@ -6,7 +6,7 @@ import org.springframework.web.servlet.config.annotation.PathMatchConfigurer;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
- * Prefixa todos os {@link RestController} com {@code /api}, alinhado ao proxy do Vite.
+ * Prefixes every {@link RestController} with {@code /api}, matching the Vite proxy.
  */
 @Configuration
 class WebConfig implements WebMvcConfigurer {
