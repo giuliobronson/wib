@@ -48,7 +48,7 @@ POST /api/auth/logout             -> invalida a sessão e redireciona ao logout 
 GET  /api/me                      -> usuário atual
 ```
 Login e logout são **navegações de topo** (link e `<form method="post">`), nunca `fetch`: os redirects para o domínio do Auth0 seriam bloqueados por CORS em `fetch`.
-Em dev, o proxy do Vite preserva o `Host` (`localhost:5173`), então o `redirect_uri` gerado por `{baseUrl}` aponta para o Vite e o callback volta pelo proxy. Em produção atrás de proxy TLS, `server.forward-headers-strategy=framework`.
+O backend monta as URLs de callback e de logout a partir dos headers `X-Forwarded-*` (`server.forward-headers-strategy=framework`). Em dev, o proxy do Vite troca o `Host` pelo do backend (`localhost:8080`), então é configurado com `xfwd: true` para enviar `X-Forwarded-Host: localhost:5173`. Assim o `redirect_uri` gerado por `{baseUrl}` aponta para o Vite e o callback volta pelo proxy. Em produção, o proxy TLS envia os mesmos headers.
 
 ### D4. Respostas da API: 401 em vez de redirect
 `authenticationEntryPoint` para `/api/**` retorna `401` (`HttpStatusEntryPoint`). Falhas de login (erro do provedor, cancelamento, e-mail não verificado) redirecionam para `/?error=<code>` (`login-failed`, `email-not-verified`), que a SPA traduz em mensagem.
@@ -90,8 +90,9 @@ O `OidcUserService` (D5) resolve o usuário numa única transação:
    - nenhum: cria o usuário e a identidade (primeiro login);
    - um: cria a identidade ligada a ele (vínculo);
    - mais de um: não escolhe. Recusa com `OAuth2AuthenticationException("login-failed")` e registra o erro.
-4. Antes do passo 3, obtém `pg_advisory_xact_lock(hashtext(lower(email)))`. Sem isso, dois primeiros logins simultâneos (Google e e-mail+senha) com o mesmo e-mail criariam dois usuários. O `UNIQUE` em `auth0_sub` cobre a corrida de um mesmo `sub`.
-5. **Falha no vínculo nega o login.** Qualquer erro desfaz a transação inteira, e o login cai no fluxo de falha de D4 (`/?error=login-failed`). Nenhum usuário parcial ou duplicado é gravado.
+4. **Falha no vínculo nega o login.** Qualquer erro desfaz a transação inteira, e o login cai no fluxo de falha de D4 (`/?error=login-failed`). Nenhum usuário parcial é gravado.
+
+Não há lock entre o passo 3 e a gravação. O `UNIQUE` em `auth0_sub` cobre a corrida de um mesmo `sub`, mas dois primeiros logins simultâneos com o mesmo e-mail por formas de entrada diferentes podem criar dois usuários (ver Risks).
 
 O vínculo confia no `email_verified` do provedor. Na conexão e-mail+senha do Auth0 ele só fica `true` depois da verificação. No Google, vem verificado pelo próprio Google.
 
@@ -138,6 +139,7 @@ db/migration/auth/V20261128_0003__users_and_identities.sql
 
 - [Bloquear um usuário no Auth0 não derruba sessões ativas no wib] → vida máxima de 24 h limita a janela; "deslogar todos" fica para change futura.
 - [Exportação de hashes de senha do Auth0 só via suporte] → acoplamento ao Auth0 limitado a `issuer-uri` e client id/secret; `users.id` interno isola o domínio do `sub`.
+- [Sem lock no vínculo (D6), dois primeiros logins simultâneos com o mesmo e-mail por formas de entrada diferentes (Google e e-mail+senha no mesmo instante) criam dois usuários. A partir daí, uma nova forma de entrada com esse e-mail cai no caso "mais de um candidato" e é recusada; as identidades já cadastradas continuam entrando, cada uma no seu usuário] → cenário improvável com um usuário por pessoa entrando à mão; se acontecer, os usuários duplicados são juntados manualmente no banco. Um `pg_advisory_xact_lock(hashtext(lower(email)))` antes da busca por e-mail elimina a corrida, se for preciso no futuro.
 - [Vínculo por e-mail confia no `email_verified` do provedor; um provedor que marque e-mails como verificados sem checar permitiria tomar a conta de outra pessoa] → hoje só há e-mail+senha do Auth0 (com verificação ativa) e Google; qualquer nova conexão precisa ser avaliada antes de entrar.
 - [Cookie `Secure` em `http://localhost` no dev] → navegadores modernos tratam `localhost` como contexto seguro; se algum não aceitar, tornar `secure` configurável por perfil.
 - [Sessão serializada com objetos do Spring Security quebra entre versões] → a sessão guarda só o principal do wib (D5); em upgrade, invalidar sessões é aceitável (usuário só refaz login).

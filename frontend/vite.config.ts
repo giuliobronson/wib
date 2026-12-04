@@ -6,7 +6,9 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      '/api': 'http://localhost:8080',
+      // xfwd envia X-Forwarded-Host/Proto/Port: o backend monta as URLs de callback
+      // e logout do Auth0 com o endereço do Vite (localhost:5173), não o dele.
+      '/api': { target: 'http://localhost:8080', xfwd: true },
     },
   },
 })
