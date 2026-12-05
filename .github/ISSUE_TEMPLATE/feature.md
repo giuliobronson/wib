@@ -18,10 +18,6 @@ labels: feature
 - [ ] 
 - [ ] 
 
-## Change do OpenSpec
-
-<!-- Nome ou caminho da change em openspec/changes/, se já existir. -->
-
 ## Fora de escopo
 
 <!-- O que explicitamente não faz parte desta feature. -->

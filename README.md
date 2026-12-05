@@ -18,7 +18,7 @@ Aplicativo simplificado de orçamento e gestão de carteira de investimentos.
 wib/
 ├── backend/    API Spring Boot
 ├── frontend/   SPA React
-└── openspec/   Specs e changes (OpenSpec)
+└── docs/       ADRs (docs/adr/) e configuração das skills de agente (docs/agents/)
 ```
 
 ## Pré-requisitos

@@ -3,7 +3,7 @@
 !**/.env.example
 .git
 .claude
-openspec
+docs
 **/node_modules
 **/dist
 **/target
