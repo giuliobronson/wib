@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import { LinkButton } from '../../components/Button'
+import { Notice } from '../../components/Notice'
+import { PageHeader } from '../../components/PageHeader'
 
 // Códigos que o backend envia em /?error=<code> quando o login falha (LoginError no backend).
 const ERROR_MESSAGES: Record<string, string> = {
@@ -21,18 +24,14 @@ export function LoginScreen() {
   const [error] = useState(takeLoginError)
 
   return (
-    <main className="login">
-      <h1>wib</h1>
-      <p>Orçamento e carteira de investimentos.</p>
-      {error && (
-        <p className="login-error" role="alert">
-          {error}
-        </p>
-      )}
-      {/* Navegação de topo, não fetch: o login passa pelo domínio do Auth0 (design D3). */}
-      <a className="button" href="/api/auth/login">
-        Entrar
-      </a>
-    </main>
+    <>
+      <PageHeader />
+      <main className="page flex flex-col items-start gap-6 pt-[26px] pb-12">
+        <h1>Entre para acompanhar seu orçamento e sua carteira.</h1>
+        {error && <Notice>{error}</Notice>}
+        {/* Navegação de topo, não fetch: o login passa pelo domínio do Auth0 (design D3). */}
+        <LinkButton href="/api/auth/login">Entrar</LinkButton>
+      </main>
+    </>
   )
 }

@@ -1,8 +1,4 @@
-import { AuthProvider } from './auth/AuthProvider'
-import { LoginScreen } from './auth/LoginScreen'
-import { UserHeader } from './auth/UserHeader'
-import { useAuth } from './auth/auth-context'
-import './App.css'
+import { AuthProvider, LoginScreen, UserHeader, useAuth } from '../features/auth'
 
 function Content() {
   const auth = useAuth()
@@ -16,8 +12,8 @@ function Content() {
       return (
         <>
           <UserHeader user={auth.user} />
-          <main className="home">
-            <p>Olá, {auth.user.name ?? auth.user.email}.</p>
+          <main className="page pt-[26px] pb-12">
+            <h1>Olá, {auth.user.name ?? auth.user.email}.</h1>
           </main>
         </>
       )

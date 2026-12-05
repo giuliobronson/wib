@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { api, onUnauthorized } from '../api'
-import { AuthContext, type AuthState, type User } from './auth-context'
+import { api, onUnauthorized } from '../../lib/api'
+import { AuthContext, type AuthState, type User } from './authContext'
 
 /**
  * Descobre quem está logado chamando GET /api/me ao iniciar, e volta para
