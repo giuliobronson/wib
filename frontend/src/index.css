@@ -1,111 +1,82 @@
+@import 'tailwindcss';
+
+/* Tokens do guia visual (docs/guia-visual.md), copiados como estão. */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
   color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --bg: light-dark(#ffffff, #0d1416); /* fundo */
+  --ink: light-dark(#14161a, #e6eceb); /* texto principal, réguas fortes */
+  --mut: light-dark(#5b6266, #9aa6a6); /* texto secundário, rótulos */
+  --rule: light-dark(#d9dddf, #26343a); /* réguas e bordas finas */
+  --soft: light-dark(#eef3f3, #152328); /* trilhos, linhas de grupo */
+  --teal: light-dark(#0b5d63, #4fb3ad); /* cor de ação/destaque — a única cor da UI */
+  --red: light-dark(#b42318, #f0806f); /* erro, excesso, valores negativos, excluir */
+  --fld: light-dark(#ffffff, #0f1a1d); /* fundo de campo */
+  --on: light-dark(#ffffff, #0d1416); /* texto sobre --teal / --red */
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+/*
+ * Os tokens viram as únicas cores do Tailwind: bg-bg, text-ink, text-mut, border-rule,
+ * bg-teal, text-red etc. A paleta padrão do Tailwind (red-500, blue-600...) é removida,
+ * para que nenhuma cor fora do guia seja usada por engano.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-rule: var(--rule);
+  --color-soft: var(--soft);
+  --color-teal: var(--teal);
+  --color-red: var(--red);
+  --color-fld: var(--fld);
+  --color-on: var(--on);
+}
+
+/* Fontes do guia: font-sans (Inter, todo o texto) e font-serif (Libre Caslon Text, títulos e números grandes). */
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Libre Caslon Text', Georgia, serif;
+}
+
+@layer base {
+  * {
+    min-width: 0;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    border-top: 6px solid var(--teal);
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 var(--font-sans);
+  }
+
+  h1 {
+    max-width: 24ch;
+    font: 400 clamp(30px, 4.2vw, 46px) / 1.08 var(--font-serif);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font: 400 26px/1.15 var(--font-serif);
+  }
+
+  h3 {
+    font: 600 16px var(--font-sans);
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* Container das telas: largura máxima e margens laterais do guia. */
+@utility page {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: max(4vw, 16px);
 }
