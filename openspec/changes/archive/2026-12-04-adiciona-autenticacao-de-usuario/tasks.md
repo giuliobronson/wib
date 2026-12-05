@@ -32,6 +32,6 @@
 
 ## 6. Documentação e verificação integrada
 
-- [ ] 6.1 Atualizar o README: seção de configuração do Auth0 (passo a passo do grupo 1), novas variáveis no `.env` e no `docker run` de produção, Flyway e pastas de migração; verificar seguindo o README do zero num clone limpo até o login funcionar
-- [ ] 6.2 Teste manual ponta a ponta em dev (Vite + backend + Auth0): login por e-mail+senha e por Google com o mesmo e-mail resultando no mesmo `id` em `/api/me`; conta com e-mail não verificado recusada com mensagem; logout volta à tela de entrada e o Auth0 pede login de novo; cookie `SESSION` com as flags corretas no DevTools
+- [x] 6.1 Atualizar o README: seção de configuração do Auth0 (passo a passo do grupo 1), novas variáveis no `.env` e no `docker run` de produção, Flyway e pastas de migração; verificar seguindo o README do zero num clone limpo até o login funcionar
+- [x] 6.2 Teste manual ponta a ponta em dev (Vite + backend + Auth0): login por e-mail+senha e por Google com o mesmo e-mail resultando no mesmo `id` em `/api/me`; conta com e-mail não verificado recusada com mensagem; logout volta à tela de entrada e o Auth0 pede login de novo; cookie `SESSION` com as flags corretas no DevTools
 - [x] 6.3 Rodar `./mvnw test` e `npm run lint` e confirmar que tudo passa
