@@ -46,6 +46,8 @@ cp backend/.env.example backend/.env
 | `AUTH0_CLIENT_ID`, `AUTH0_CLIENT_SECRET` | Credenciais da aplicação no Auth0 |
 | `PLUGGY_CLIENT_ID`, `PLUGGY_CLIENT_SECRET`, `PLUGGY_API_KEY` | Credenciais da Pluggy |
 
+A sessão expira após 30 minutos sem uso e, em qualquer caso, 24 horas após o login. Os dois limites podem ser alterados com `SPRING_SESSION_TIMEOUT` e `WIB_SESSION_MAX_LIFETIME` (por exemplo, `1h`).
+
 ### Auth0
 
 O login é feito pelo Auth0. O backend conduz todo o fluxo e o navegador só recebe o cookie de sessão. O tenant é configurado à mão, uma vez por ambiente:
