@@ -16,6 +16,7 @@ import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.context.annotation.Import;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 
+import io.github.giuliobronson.wib.TestPostgres;
 import io.github.giuliobronson.wib.auth.internal.repositories.IdentityRepository;
 import io.github.giuliobronson.wib.auth.internal.repositories.UserRepository;
 import io.github.giuliobronson.wib.auth.internal.infrastructure.security.session.AuthenticatedUser;
@@ -29,7 +30,7 @@ import io.github.giuliobronson.wib.auth.internal.services.UserService;
  */
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Import(UserService.class)
+@Import({ TestPostgres.class, UserService.class })
 class LoginRegistrationTests {
 
 	@Autowired

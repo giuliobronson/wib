@@ -14,6 +14,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpHeaders;
 
+import io.github.giuliobronson.wib.TestPostgres;
 import io.github.giuliobronson.wib.auth.internal.infrastructure.security.TestAuth0;
 
 /**
@@ -24,7 +25,7 @@ import io.github.giuliobronson.wib.auth.internal.infrastructure.security.TestAut
  * web server.
  */
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
-@Import(TestAuth0.class)
+@Import({ TestPostgres.class, TestAuth0.class })
 class SessionCookieTests {
 
 	@LocalServerPort
