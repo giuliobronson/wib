@@ -15,6 +15,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
 
+import io.github.giuliobronson.wib.TestPostgres;
 import io.github.giuliobronson.wib.auth.internal.infrastructure.security.TestAuth0;
 import io.github.giuliobronson.wib.auth.internal.infrastructure.security.TestSessions;
 
@@ -25,7 +26,7 @@ import io.github.giuliobronson.wib.auth.internal.infrastructure.security.TestSes
  */
 @SpringBootTest
 @AutoConfigureMockMvc
-@Import({ TestAuth0.class, TestSessions.class })
+@Import({ TestPostgres.class, TestAuth0.class, TestSessions.class })
 class SessionLifetimeTests {
 
 	@Autowired

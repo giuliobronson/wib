@@ -21,6 +21,7 @@ import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.util.UriComponentsBuilder;
 
+import io.github.giuliobronson.wib.TestPostgres;
 import io.github.giuliobronson.wib.auth.internal.infrastructure.security.TestAuth0;
 import io.github.giuliobronson.wib.auth.internal.infrastructure.security.TestSessions;
 
@@ -30,7 +31,7 @@ import io.github.giuliobronson.wib.auth.internal.infrastructure.security.TestSes
  */
 @SpringBootTest
 @AutoConfigureMockMvc
-@Import({ TestAuth0.class, TestSessions.class })
+@Import({ TestPostgres.class, TestAuth0.class, TestSessions.class })
 class ApiSecurityTests {
 
 	@Autowired

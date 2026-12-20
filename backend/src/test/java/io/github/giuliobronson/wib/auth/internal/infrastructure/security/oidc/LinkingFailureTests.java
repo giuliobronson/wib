@@ -29,6 +29,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import io.github.giuliobronson.wib.TestPostgres;
 import io.github.giuliobronson.wib.auth.internal.domain.entities.Identity;
 import io.github.giuliobronson.wib.auth.internal.repositories.IdentityRepository;
 import io.github.giuliobronson.wib.auth.internal.repositories.UserRepository;
@@ -41,7 +42,7 @@ import io.github.giuliobronson.wib.auth.internal.services.UserService;
  */
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Import(UserService.class)
+@Import({ TestPostgres.class, UserService.class })
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
 class LinkingFailureTests {
 

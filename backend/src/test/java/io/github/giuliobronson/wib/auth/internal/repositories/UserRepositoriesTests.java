@@ -11,16 +11,19 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
+import org.springframework.context.annotation.Import;
 
+import io.github.giuliobronson.wib.TestPostgres;
 import io.github.giuliobronson.wib.auth.internal.domain.entities.Identity;
 import io.github.giuliobronson.wib.auth.internal.domain.entities.User;
 
 /**
- * Runs against the compose PostgreSQL, with the Flyway schema and {@code ddl-auto=validate}.
+ * Runs against the {@link TestPostgres} database, with the Flyway schema and {@code ddl-auto=validate}.
  * Each test runs in a transaction that is rolled back at the end.
  */
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
+@Import(TestPostgres.class)
 class UserRepositoriesTests {
 
 	@Autowired

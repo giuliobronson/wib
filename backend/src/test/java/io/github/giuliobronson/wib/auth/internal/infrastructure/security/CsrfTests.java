@@ -13,6 +13,8 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
 
+import io.github.giuliobronson.wib.TestPostgres;
+
 import jakarta.servlet.http.Cookie;
 
 /**
@@ -22,7 +24,7 @@ import jakarta.servlet.http.Cookie;
  */
 @SpringBootTest
 @AutoConfigureMockMvc
-@Import({ TestAuth0.class, TestSessions.class })
+@Import({ TestPostgres.class, TestAuth0.class, TestSessions.class })
 class CsrfTests {
 
 	@Autowired
